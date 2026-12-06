@@ -14,9 +14,9 @@ publish = false
 anyhow = "1.0.105"
 # The APFS reader of apfs-explorer (GPL-3.0-only), not on crates.io.
 apfs-core = { git = "https://github.com/enesilhaydin/apfs-explorer", tag = "v1.3.0" }
-# The HFS+ reader from our fork of dpp: catalog::list_directory_records (Dil4rd/dpp#22).
-cmpfs = { git = "https://github.com/poeggi/dpp", rev = "2eab051f419a03aa76bdbc0ea5a1dbc4df57d1b7" }
-hfsplus = { git = "https://github.com/poeggi/dpp", rev = "2eab051f419a03aa76bdbc0ea5a1dbc4df57d1b7" }
+# The HFS+ reader of dpp, until a release has catalog::list_directory_records (Dil4rd/dpp#22).
+cmpfs = { git = "https://github.com/poeggi/dpp", rev = "f41ba9e1ef0cdc5183fa2e6685643e525215ce69" }
+hfsplus = { git = "https://github.com/poeggi/dpp", rev = "f41ba9e1ef0cdc5183fa2e6685643e525215ce69" }
 log = "0.4.35"
 unicode-normalization = "0.1.26"
 # The shared code, from the ufsmount repo. installer/*.iss are copies of the same tag.

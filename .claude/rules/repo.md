@@ -12,8 +12,8 @@ A Cargo workspace with one product.
   `examples/walk.rs` (walks and times a file system without WinFsp), `examples/mkhfs.rs` (CI's HFS+ image).
 - `apfs-core` is a git dependency on github.com/enesilhaydin/apfs-explorer, pinned to a release tag
   (GPL-3.0-only). Fixes go upstream as lean PRs from a fork.
-- `hfsplus` and `cmpfs` come from our fork github.com/poeggi/dpp, pinned to a commit: it adds
-  `catalog::list_directory_records` (Dil4rd/dpp#22). Once a dpp release has it, they go back to crates.io.
+- `hfsplus` and `cmpfs` come from our fork github.com/poeggi/dpp, pinned to a commit of dpp's `dev`:
+  no release has `catalog::list_directory_records` (Dil4rd/dpp#22) yet. Once one has, they go back to crates.io.
   A tag `apfsmount-hfsplus-<short rev>` in the fork keeps the pinned commit reachable; a new pin gets one too.
   dpp PRs target its `dev` branch and follow its CLAUDE.md (pinned toolchain, -dev versions, checks).
 - `installer/` `common.iss` and `winfsp.iss`, copies from ufsmount at the pinned tag.
