@@ -10,10 +10,9 @@
 - HFS+ and HFSX are read through dpp's `hfsplus` (`src/hfs.rs`), by catalog node id. File data goes through
   our own extent map with the overflow extents (the crate's `ForkReader` follows only the 8 inline ones).
   Hard links (files and folders) show their target; the private link folders are hidden.
-  hfsplus orders names unlike macOS (NUL, ignorable characters), so a lookup by name can miss:
+  hfsplus compares every HFSX volume binary, also case-insensitive ones, so a lookup by name can miss there:
   the private folders are found in the root's listing, and a missed lookup searches the parent's listing.
-  Compressed files
-  are decompressed whole, at most 1 GiB. An HFS wrapper is read at its embedded volume. The journal is
+  Compressed files are decompressed whole, at most 1 GiB. An HFS wrapper is read at its embedded volume. The journal is
   not replayed. Names: composed (NFC), `/` shown as `:` like macOS. Plain HFS is refused.
   Tested on a real disk (2026-11-16: a Mac OS X system volume, 10,765 entries, 2 GB copied).
 - An APFS container holds several volumes. win-mountkit gives them ids `<place>v1`, `<place>v2`, ...

@@ -217,9 +217,9 @@ impl Volume {
             return Ok(r.clone());
         }
         let (parent, name) = self.thread(cnid)?;
-        // hfsplus orders names unlike macOS for NUL and ignorable characters on
-        // case-insensitive volumes, so a lookup by name can miss: then the
-        // parent's listing is searched.
+        // A lookup by name can miss: hfsplus compares case-insensitive HFSX
+        // binary, and a name of only ignorable characters equals the parent's
+        // thread key. Then the parent's listing is searched.
         let r = match self.lookup(parent, &name)? {
             Some(r) if own_id(&r) == Some(cnid) => r,
             _ => self
@@ -444,8 +444,8 @@ pub fn open(dev: Arc<Device>, cand: &Candidate, found: &Found) -> anyhow::Result
         );
     }
     let (name, _) = describe(&mut vol);
-    // From the root's listing: their names start with NUL, which hfsplus
-    // orders unlike macOS, so a lookup by name would miss them.
+    // From the root's listing: on a case-insensitive HFSX volume a lookup by
+    // name can miss them (hfsplus compares HFSX binary).
     let (mut private_files, mut private_dirs) = (None, None);
     for d in vol.list(ROOT_FOLDER)? {
         if let CatalogRecord::Folder(f) = &d.record {
