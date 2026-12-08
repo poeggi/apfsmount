@@ -205,7 +205,8 @@ checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 [[package]]
 name = "cmpfs"
 version = "0.1.1"
-source = "git+https://github.com/poeggi/dpp?rev=f41ba9e1ef0cdc5183fa2e6685643e525215ce69#f41ba9e1ef0cdc5183fa2e6685643e525215ce69"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c54aa8c533261839f485111fa69aed03482b594b55d8b43ebee62896bdc066f0"
 dependencies = [
  "flate2",
  "lzfse_rust",
@@ -294,8 +295,9 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "hfsplus"
-version = "0.5.1-dev"
-source = "git+https://github.com/poeggi/dpp?rev=f41ba9e1ef0cdc5183fa2e6685643e525215ce69#f41ba9e1ef0cdc5183fa2e6685643e525215ce69"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "40f780a25d560514e2e8a56bc8c84a260be2065f0b83a7b1463a7e20bc28ce16"
 dependencies = [
  "byteorder",
  "cmpfs",

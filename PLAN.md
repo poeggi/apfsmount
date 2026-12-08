@@ -32,7 +32,7 @@ tables, the volume layer, WinFsp, the launcher, `cp`, the CLI, the tray and the 
 ## Reader
 Decided 2026-11-16: APFS is read with `apfs-core` from apfs-explorer (git dependency, tag v1.3.0).
 dpp's `apfs` scans its B-trees from the first leaf on every lookup, too slow for a real disk.
-HFS+ is read with dpp's `hfsplus` (MIT), from our fork until Dil4rd/dpp#22 is released.
+HFS+ is read with dpp's `hfsplus` (MIT).
 apfsmount reads file data through its own extent map with the overflow extents.
 
 - Both readers work through `Read + Seek`, so win-mountkit's `PartitionReader` plugs in.
